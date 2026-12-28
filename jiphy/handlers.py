@@ -272,7 +272,10 @@ class PythonBasicString(Handler):
     end_on = '"'
 
     def _javascript(self):
-        return ("'{0}'".format(self.javascript_content))
+        content = self.javascript_content
+        if "'" in content:
+            return '"{0}"'.format(content)
+        return "'{0}'".format(content)
 
 
 @routes.add('# ', '// ')
