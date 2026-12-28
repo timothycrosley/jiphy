@@ -176,6 +176,17 @@ def test_comments():
                             ' */\n')
 
 
+def test_double_quoted_strings_with_apostrophes():
+    code = """{'name': "AppWrapper.some_function(var_name='Some_Var_Name')"}"""
+    two_way_conversion_test(code, code)
+    quoted = r'''"It's \"quoted\""'''
+    two_way_conversion_test(quoted, quoted)
+
+
+def test_double_quoted_string_without_apostrophes():
+    assert jiphy.to.javascript('"hello"') == "'hello'"
+
+
 def test_multi_line_string():
     """Test to ensure multi line strings work as expected"""
     two_way_conversion_test("print('''line one\n"
